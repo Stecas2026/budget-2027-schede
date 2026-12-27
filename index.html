@@ -296,11 +296,9 @@ function visibleSchede() {
 }
 
 function esc(str) {
-  return String(str)
-    .replace(/&/g, "&")
-    .replace(/</g, "<")
-    .replace(/>/g, ">")
-    .replace(/"/g, """);
+  const el = document.createElement("div");
+  el.textContent = str == null ? "" : String(str);
+  return el.innerHTML;
 }
 
 function renderTabs() {
@@ -414,7 +412,7 @@ function renderScheda() {
               <th>Baseline 2026</th>
               <th>Target 2027</th>
               <th>Peso</th>
-              <th>Fonte & Cadenza</th>
+              <th>Fonte e Cadenza</th>
             </tr>
           </thead>
           <tbody>${rows}</tbody>
